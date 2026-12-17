@@ -1,5 +1,9 @@
 ---@class DifficultyTweaks.ConfigClass
 local M = {
+    General = {
+        PlayerHpMult = 100.0,
+        MRPMult = 100.0,
+    },
     Casual = {
         PlayerHealthModifier = 300.0,
         bEnableGunUnlimitedLoadCount = true,

@@ -140,8 +140,41 @@ function M.attachSettings(config, afterChanged)
         id = "andyvorld.difficultytweak",
         name = "Difficulty Tweaks",
         schemaVersion = 1,
-        sections = sections,
-        settings = settings,
+        sections = Helpers.MergeArray({
+                {
+                    id = "general",
+                    label = "General",
+                    collapsible = true,
+                    defaultExpanded = true
+                }
+            },
+            sections),
+        settings = Helpers.MergeArray(
+            {
+                {
+                    id = "general_playerhpmult",
+                    label = "Global Player Health Mult [%]",
+                    default = config.General.PlayerHpMult,
+                    applyMode = "runtime",
+                    section = "general",
+                    type = "number",
+                    min = 0,
+                    max = 1000,
+                    step = 5,
+                },
+                {
+                    id = "general_mrpmult",
+                    label = "Global Mission MRP Mult [%]",
+                    default = config.General.PlayerHpMult,
+                    applyMode = "runtime",
+                    section = "general",
+                    type = "number",
+                    min = 0,
+                    max = 1000,
+                    step = 5,
+                },
+            },
+            settings),
         read = function()
             local res = {}
             Helpers.WalkTable(config, function(path, value)

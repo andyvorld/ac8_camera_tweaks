@@ -1,5 +1,6 @@
+-- DifficultyTweaks Tweaks
+
 local Config = require("config")
-local Helpers = require("helpers")
 
 local SettingsMenu = require("settings_menu")
 local settingsHandle
@@ -41,7 +42,13 @@ local function ApplyUpdate()
         if Config[rowName] ~= nil then
             print(rowName)
             for k, v in pairs(Config[rowName]) do
-                rowData[k] = v
+                if k == "PlayerHealthModifier" then
+                    rowData[k] = v * Config.General.PlayerHpMult * 1.0 / 100.0;
+                elseif k == "MissionClearMRPModifier" then
+                    rowData[k] = v * Config.General.MRPMult * 1.0 / 100.0;
+                else
+                    rowData[k] = v
+                end
             end
         end
     end)
