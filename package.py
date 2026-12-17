@@ -20,7 +20,7 @@ def package(modName, version):
                     continue
 
                 fullpath = os.path.join(root, file)
-                relpath = os.path.join("{modName}", os.path.relpath(fullpath, srcDir))
+                relpath = os.path.join(f"{modName}", os.path.relpath(fullpath, srcDir))
 
                 zf.write(fullpath, relpath)
 
