@@ -1,8 +1,4 @@
 -- 3rd Person Camera Tweaks
----@alias double number
----@alias float number
----@alias int32 integer
----@alias int64 integer
 
 local runtime = { active = true }
 local Config = require("config")
